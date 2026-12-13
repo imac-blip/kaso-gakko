@@ -1,8 +1,0 @@
-{
-  "name": "kaso-gakko",
-  "private": true,
-  "version": "1.0.0",
-  "scripts": {
-    "build": "mkdir -p dist && cp og.png favicon.svg favicon-32.png apple-touch-icon.png dist/ && sed \"s#__SITE_URL__#${VITE_SITE_URL:-https://kaso-gakko.vercel.app}#g\" index.html > dist/index.html"
-  }
-}
