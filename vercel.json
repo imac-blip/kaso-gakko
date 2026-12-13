@@ -3,7 +3,7 @@
   "cleanUrls": true,
   "headers": [
     {
-      "source": "/fonts/(.*)",
+      "source": "/(.*)\\.woff2",
       "headers": [
         {
           "key": "Cache-Control",
