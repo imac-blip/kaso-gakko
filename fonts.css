@@ -1,11 +1,8 @@
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5.3.2/400.css');
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5.3.2/700.css');
-@import url('https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-jp@5.3.2/700.css');
-@import url('https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-jp@5.3.2/900.css');
-@import url('https://cdn.jsdelivr.net/npm/@fontsource/space-mono@5.3.1/400.css');
-@import url('https://cdn.jsdelivr.net/npm/@fontsource/space-mono@5.3.1/700.css');
-@import url('https://cdn.jsdelivr.net/npm/@fontsource/doto@5.3.1/700.css');
-@font-face{font-family:'Kaso Title TC';font-style:normal;font-display:block;font-weight:900;src:url(./kaso-title-0.woff2) format('woff2');unicode-range:U+6821;}
-@font-face{font-family:'Kaso Title TC';font-style:normal;font-display:block;font-weight:900;src:url(./kaso-title-1.woff2) format('woff2');unicode-range:U+5047,U+7f6e;}
-@font-face{font-family:'Kaso Title TC';font-style:normal;font-display:block;font-weight:900;src:url(./kaso-title-2.woff2) format('woff2');unicode-range:U+653e,U+6c11;}
-@font-face{font-family:'Kaso Title TC';font-style:normal;font-display:block;font-weight:900;src:url(./kaso-title-3.woff2) format('woff2');unicode-range:U+60f3,U+5b78;}
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.3.2/400.css');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.3.2/600.css');
+@font-face{font-family:'Kaso Title TC';font-style:normal;font-display:block;font-weight:900;src:url(/kaso-tcsans-0.woff2) format('woff2');unicode-range:U+6821;}
+@font-face{font-family:'Kaso Title TC';font-style:normal;font-display:block;font-weight:900;src:url(/kaso-tcsans-1.woff2) format('woff2');unicode-range:U+5047,U+7f6e;}
+@font-face{font-family:'Kaso Title TC';font-style:normal;font-display:block;font-weight:900;src:url(/kaso-tcsans-2.woff2) format('woff2');unicode-range:U+653e,U+6c11;}
+@font-face{font-family:'Kaso Title TC';font-style:normal;font-display:block;font-weight:900;src:url(/kaso-tcsans-3.woff2) format('woff2');unicode-range:U+60f3,U+5b78;}

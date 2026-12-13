@@ -1,5 +1,5 @@
 // 假想學校 Ver.2.0 — 教育思想の宇宙（Canvas / 外部ライブラリ不使用）
-const COL = { abyss: '#10051F', line: '#482078', btn: '#60378A', node: '#9D4EDD', sub: '#B58AFF', title: '#D9C1F9', text: '#F1E8FF' };
+const COL = { abyss: '#FFFFFF', line: '#D4D4D4', btn: '#777777', node: '#111111', sub: '#111111', title: '#111111', text: '#111111', grid: '#E4E4E0' };
 const rgba = (hex, a) => {
   const n = parseInt(hex.slice(1), 16);
   return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`;
@@ -226,20 +226,16 @@ export class Universe {
     if (!w) return;
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.clearRect(0, 0, w, h);
-    // 背景粒子
-    c.fillStyle = rgba(COL.node, 0.22);
-    for (const p of this.particles) {
-      const x = ((p.x * w + (this.reduced ? 0 : this.t * 0.006 * p.s)) % w + w) % w;
-      const y = ((p.y * h + (this.reduced ? 0 : Math.sin(this.t * 0.0003 + p.p) * 6)) % h + h) % h;
-      c.fillRect(x, y, p.s * 1.2, p.s * 1.2);
-    }
-    // 観測用の同心円
+    // 背景：観測用の罫線グリッド（座標と連動して移動）
     const [ox, oy] = this._toScreen(0, 0);
-    c.strokeStyle = rgba(COL.line, 0.35); c.lineWidth = 0.6; c.setLineDash([2, 6]);
-    for (const r of [140, 280, 420]) { c.beginPath(); c.arc(ox, oy, r * this.view.k, 0, Math.PI * 2); c.stroke(); }
-    c.setLineDash([]);
-    c.strokeStyle = rgba(COL.line, 0.25);
-    c.beginPath(); c.moveTo(ox - 6, oy); c.lineTo(ox + 6, oy); c.moveTo(ox, oy - 6); c.lineTo(ox, oy + 6); c.stroke();
+    let gs = 80 * this.view.k; while (gs < 36) gs *= 2; while (gs > 120) gs /= 2;
+    c.strokeStyle = COL.grid; c.lineWidth = 1;
+    const gx0 = ((ox % gs) + gs) % gs, gy0 = ((oy % gs) + gs) % gs;
+    c.beginPath();
+    for (let x = gx0; x < w; x += gs) for (let y = gy0; y < h; y += gs) { c.moveTo(x - 3, y + 0.5); c.lineTo(x + 3, y + 0.5); c.moveTo(x + 0.5, y - 3); c.lineTo(x + 0.5, y + 3); }
+    c.stroke();
+    c.strokeStyle = COL.node; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(ox - 8, oy); c.lineTo(ox + 8, oy); c.moveTo(ox, oy - 8); c.lineTo(ox, oy + 8); c.stroke();
 
     // 線（種類ごと）
     const k = this.view.k;
@@ -259,10 +255,10 @@ export class Universe {
         c.beginPath(); c.moveTo(x1, y1); c.quadraticCurveTo(mx - (y2 - y1) * bend, my + (x2 - x1) * bend, x2, y2); c.stroke();
       }
     };
-    drawEdges(groups.f, (a) => rgba(COL.line, a * 0.9), [1, 4], 0.6);
-    drawEdges(groups.p, (a) => rgba(COL.node, a * 0.75), [], 0.8);
-    drawEdges(groups.x, (a) => rgba(COL.sub, a * 0.75), [4, 3], 0.8);
-    drawEdges(groups.r, (a) => rgba(COL.title, a * 0.7), [1, 3], 1);
+    drawEdges(groups.f, (a) => rgba('#999999', a * 0.8), [1, 4], 0.7);
+    drawEdges(groups.p, (a) => rgba(COL.node, a * 0.7), [], 0.9);
+    drawEdges(groups.x, (a) => rgba(COL.node, a * 0.75), [4, 3], 0.9);
+    drawEdges(groups.r, (a) => rgba(COL.node, a * 0.75), [1, 3], 1.1);
     c.setLineDash([]);
 
     // 効果
@@ -285,8 +281,8 @@ export class Universe {
         c.fillStyle = rgba(COL.sub, (1 - p) * 0.8);
         c.fillRect(x - d - 1, y - 1, 2, 2); c.fillRect(x + d - 1, y - 1, 2, 2);
       } else if (f.type === 'glow') {
-        c.fillStyle = rgba(COL.title, (1 - p) * 0.35);
-        c.beginPath(); c.arc(x, y, 8 + p * 6, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = rgba(COL.node, (1 - p) * 0.7); c.lineWidth = 1;
+        c.strokeRect(x - 7 - p * 5, y - 7 - p * 5, 14 + p * 10, 14 + p * 10);
       }
     }
 
@@ -299,8 +295,8 @@ export class Universe {
       const r = (2 + Math.min(2.2, n.deg * 0.35)) * Math.max(0.7, Math.min(1.5, k)) * grow;
       if (!n.al) {
         const fa = Math.max(0.32, 1 - (now - n.dead) / 5000);
-        c.strokeStyle = rgba(COL.btn, fa); c.lineWidth = 0.8;
-        c.beginPath(); c.arc(x, y, r * 0.9, 0, Math.PI * 2); c.stroke();
+        c.strokeStyle = rgba(COL.btn, fa); c.lineWidth = 0.9; c.setLineDash([1.5, 1.5]);
+        c.beginPath(); c.arc(x, y, r * 0.95, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
         continue;
       }
       if (n.o === 'H' || n.h && n.o === 'H') {
@@ -309,7 +305,7 @@ export class Universe {
           c.strokeStyle = rgba(COL.title, (1 - q) * 0.4); c.lineWidth = 0.7;
           c.beginPath(); c.arc(x, y, r + 2 + q * 12, 0, Math.PI * 2); c.stroke();
         } else { c.strokeStyle = rgba(COL.title, 0.4); c.lineWidth = 0.7; c.beginPath(); c.arc(x, y, r + 4, 0, Math.PI * 2); c.stroke(); }
-        c.fillStyle = COL.title; c.beginPath(); c.arc(x, y, r * 1.1, 0, Math.PI * 2); c.fill();
+        c.fillStyle = COL.node; c.beginPath(); c.arc(x, y, r * 1.15, 0, Math.PI * 2); c.fill(); c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(x, y, r * 0.4, 0, Math.PI * 2); c.fill();
       } else if (n.o === 'M') {
         c.fillStyle = COL.sub; c.beginPath(); c.moveTo(x, y - r * 1.3); c.lineTo(x + r * 1.1, y); c.lineTo(x, y + r * 1.3); c.lineTo(x - r * 1.1, y); c.closePath(); c.fill();
       } else if (n.o === 'X') {
@@ -346,8 +342,8 @@ export class Universe {
       const txt = n.label + (n.al ? '' : '（絶滅）');
       const tw = c.measureText(txt).width;
       const lx = x + tw + 14 > w ? x - tw - 10 : x + 10;
-      c.fillStyle = rgba(COL.abyss, 0.6 * fade); c.fillRect(lx - 3, y - 8, tw + 6, 16);
-      c.fillStyle = rgba(n.al ? COL.title : COL.sub, fade); c.fillText(txt, lx, y);
+      c.fillStyle = rgba('#FFFFFF', 0.9 * fade); c.fillRect(lx - 3, y - 8, tw + 6, 16);
+      c.fillStyle = rgba(n.al ? COL.text : COL.btn, fade); c.fillText(txt, lx, y);
     }
   }
 }

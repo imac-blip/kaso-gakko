@@ -36,9 +36,9 @@ export function drawEmblem(svg, s, progress = 1) {
   if (!s) return;
   const h = hashStr(s.id + JSON.stringify(s.g.a) + s.g.kind);
   const sides = 3 + (h % 6), rot = ((h >> 3) % 360) * Math.PI / 180, rays = [0, 6, 8, 12, 16][(h >> 9) % 5];
-  const stroke = s.al === 0 ? '#60378A' : '#B58AFF';
+  const stroke = s.al === 0 ? '#777777' : '#111111';
   const poly = (r, n, off) => Array.from({ length: n }, (_, i) => { const a = off + (i / n) * Math.PI * 2; return `${(Math.cos(a) * r).toFixed(2)},${(Math.sin(a) * r).toFixed(2)}`; }).join(' ');
-  svg.append(sv('circle', { r: 46, fill: 'none', stroke: '#482078', 'stroke-width': 0.8 }));
+  svg.append(sv('circle', { r: 46, fill: 'none', stroke: '#D4D4D4', 'stroke-width': 0.8 }));
   if (progress > 0.15) svg.append(sv('polygon', { points: poly(40, sides, rot), fill: 'none', stroke, 'stroke-width': 1 }));
   if (progress > 0.35 && (h >> 5) % 2) svg.append(sv('polygon', { points: poly(40, sides, rot + Math.PI / sides), fill: 'none', stroke, 'stroke-width': 0.6, opacity: 0.6 }));
   if (progress > 0.5) {
@@ -50,7 +50,7 @@ export function drawEmblem(svg, s, progress = 1) {
   }
   if (progress > 0.7) {
     const ch = render(s).name.charAt(0);
-    svg.append(sv('text', { x: 0, y: 1, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 22, 'font-family': 'Noto Serif JP, serif', 'font-weight': 900, fill: s.al === 0 ? '#60378A' : '#D9C1F9', lang: 'ja' }, ch));
+    svg.append(sv('text', { x: 0, y: 1, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 22, 'font-family': 'Noto Sans JP, sans-serif', 'font-weight': 900, fill: s.al === 0 ? '#777777' : '#111111', lang: 'ja' }, ch));
   }
 }
 
@@ -58,7 +58,7 @@ export function drawEmblem(svg, s, progress = 1) {
 export function drawLineage(svg, engine, id, { up = 4, down = 2, colW = 200, rowH = 46, onPick } = {}) {
   svg.replaceChildren();
   const focus = engine.get(id);
-  if (!focus) { svg.setAttribute('viewBox', '0 0 400 60'); svg.setAttribute('width', 400); svg.setAttribute('height', 60); svg.append(sv('text', { x: 16, y: 34, fill: '#B58AFF', 'font-size': 12 }, '記録が見つかりません')); return; }
+  if (!focus) { svg.setAttribute('viewBox', '0 0 400 60'); svg.setAttribute('width', 400); svg.setAttribute('height', 60); svg.append(sv('text', { x: 16, y: 34, fill: '#111111', 'font-size': 12 }, '記録が見つかりません')); return; }
   const cols = new Map(); cols.set(0, [focus.id]);
   const seen = new Set([focus.id]);
   for (let l = 1; l <= up; l++) {
@@ -80,7 +80,7 @@ export function drawLineage(svg, engine, id, { up = 4, down = 2, colW = 200, row
   for (const l of levels) {
     const ids = cols.get(l);
     ids.forEach((nid, i) => pos.set(nid, { x: 16 + (l - minL) * colW, y: 40 + (H - 50 - ids.length * rowH) / 2 + i * rowH + rowH / 2 }));
-    svg.append(sv('text', { x: 16 + (l - minL) * colW, y: 18, fill: '#60378A', 'font-size': 9.5, 'font-family': 'Space Mono, monospace', 'letter-spacing': 1 }, l === 0 ? 'FOCUS' : l < 0 ? `ANCESTOR ${-l}` : `DESCENDANT ${l}`));
+    svg.append(sv('text', { x: 16 + (l - minL) * colW, y: 18, fill: '#777777', 'font-size': 9.5, 'font-family': 'IBM Plex Mono, monospace', 'letter-spacing': 1 }, l === 0 ? 'FOCUS' : l < 0 ? `ANCESTOR ${-l}` : `DESCENDANT ${l}`));
   }
   const g = sv('g');
   for (const [nid, p] of pos) {
@@ -88,7 +88,7 @@ export function drawLineage(svg, engine, id, { up = 4, down = 2, colW = 200, row
     for (const pid of s.p) {
       const q = pos.get(pid); if (!q) continue;
       const mx = (q.x + 8 + p.x) / 2;
-      g.append(sv('path', { d: `M${q.x + 8},${q.y} C${mx},${q.y} ${mx},${p.y} ${p.x - 6},${p.y}`, fill: 'none', stroke: s.o === 'X' ? '#B58AFF' : s.o === 'R' ? '#D9C1F9' : '#9D4EDD', 'stroke-width': 0.8, 'stroke-dasharray': s.o === 'X' ? '4 3' : s.o === 'R' ? '1 3' : 'none', opacity: 0.7 }));
+      g.append(sv('path', { d: `M${q.x + 8},${q.y} C${mx},${q.y} ${mx},${p.y} ${p.x - 6},${p.y}`, fill: 'none', stroke: s.o === 'X' ? '#111111' : s.o === 'R' ? '#111111' : '#111111', 'stroke-width': 0.8, 'stroke-dasharray': s.o === 'X' ? '4 3' : s.o === 'R' ? '1 3' : 'none', opacity: 0.7 }));
     }
   }
   svg.append(g);
@@ -96,20 +96,20 @@ export function drawLineage(svg, engine, id, { up = 4, down = 2, colW = 200, row
     const s = engine.get(nid);
     const grp = sv('g', { class: 'ln', tabindex: 0, role: 'button' });
     if (!s) {
-      grp.append(sv('circle', { cx: p.x, cy: p.y, r: 3, fill: 'none', stroke: '#482078', 'stroke-dasharray': '1 2' }));
-      grp.append(sv('text', { x: p.x + 10, y: p.y - 3, fill: '#60378A', 'font-size': 11 }, '記録消失'));
-      grp.append(sv('text', { x: p.x + 10, y: p.y + 11, fill: '#482078', 'font-size': 9, 'font-family': 'Space Mono, monospace' }, nid));
+      grp.append(sv('circle', { cx: p.x, cy: p.y, r: 3, fill: 'none', stroke: '#D4D4D4', 'stroke-dasharray': '1 2' }));
+      grp.append(sv('text', { x: p.x + 10, y: p.y - 3, fill: '#777777', 'font-size': 11 }, '記録消失'));
+      grp.append(sv('text', { x: p.x + 10, y: p.y + 11, fill: '#D4D4D4', 'font-size': 9, 'font-family': 'IBM Plex Mono, monospace' }, nid));
       svg.append(grp); continue;
     }
     const t = render(s);
-    const col = !s.al ? '#60378A' : s.o === 'H' ? '#D9C1F9' : s.o === 'M' ? '#B58AFF' : '#9D4EDD';
+    const col = !s.al ? '#777777' : s.o === 'H' ? '#111111' : s.o === 'M' ? '#111111' : '#111111';
     if (s.o === 'M') grp.append(sv('rect', { x: p.x - 3, y: p.y - 3, width: 6, height: 6, transform: `rotate(45 ${p.x} ${p.y})`, fill: s.al ? col : 'none', stroke: col }));
     else if (s.o === 'X') grp.append(sv('rect', { x: p.x - 3.5, y: p.y - 3.5, width: 7, height: 7, fill: 'none', stroke: col }));
     else grp.append(sv('circle', { cx: p.x, cy: p.y, r: nid === id ? 5 : 3.5, fill: s.al ? col : 'none', stroke: col }));
-    if (nid === id) grp.append(sv('circle', { cx: p.x, cy: p.y, r: 9, fill: 'none', stroke: '#F1E8FF', 'stroke-width': 0.6 }));
+    if (nid === id) grp.append(sv('circle', { cx: p.x, cy: p.y, r: 9, fill: 'none', stroke: '#111111', 'stroke-width': 0.6 }));
     const name = t.name.length > 13 ? t.name.slice(0, 12) + '…' : t.name;
-    grp.append(sv('text', { x: p.x + 11, y: p.y - 3, fill: nid === id ? '#F1E8FF' : s.al ? '#D9C1F9' : '#60378A', 'font-size': 12, class: 'nm', 'font-weight': nid === id ? 700 : 400 }, name));
-    grp.append(sv('text', { x: p.x + 11, y: p.y + 11, fill: '#B58AFF', 'font-size': 8.5, 'font-family': 'Space Mono, monospace', opacity: 0.8 }, `${s.o === 'H' ? 'HUMAN' : s.o === 'M' ? 'MUT' : s.o === 'X' ? 'CROSS' : s.o === 'R' ? 'REBIRTH' : 'NAT'} · G${s.gen}${s.al ? '' : ' · EXTINCT'}`));
+    grp.append(sv('text', { x: p.x + 11, y: p.y - 3, fill: nid === id ? '#111111' : s.al ? '#111111' : '#777777', 'font-size': 12, class: 'nm', 'font-weight': nid === id ? 700 : 400 }, name));
+    grp.append(sv('text', { x: p.x + 11, y: p.y + 11, fill: '#111111', 'font-size': 8.5, 'font-family': 'IBM Plex Mono, monospace', opacity: 0.8 }, `${s.o === 'H' ? 'HUMAN' : s.o === 'M' ? 'MUT' : s.o === 'X' ? 'CROSS' : s.o === 'R' ? 'REBIRTH' : 'NAT'} · G${s.gen}${s.al ? '' : ' · EXTINCT'}`));
     const ttl = sv('title', {}, `${t.name}（${s.id}）`); grp.append(ttl);
     if (onPick) { grp.addEventListener('click', () => onPick(nid)); grp.addEventListener('keydown', (e) => { if (e.key === 'Enter') onPick(nid); }); }
     svg.append(grp);
